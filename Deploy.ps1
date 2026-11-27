@@ -5,7 +5,7 @@ Write-Host "=== Step 1: Applying Registry & Win10 Compatibility Mode ===" -Foreg
 $regPath = "HKCU:\Software\Microsoft\InputMethod\Settings\CHS"
 if (!(Test-Path $regPath)) { New-Item -Path $regPath -Force | Out-Null }
 
-# 1. 自动写入小鹤双拼键位方案与防乱跳开关（纯英文防 Big5 编码错误）
+# 1. 自动写入小鹤双拼键位方案与防乱跳开关
 Set-ItemProperty -Path $regPath -Name "UserDefinedDoublePinyinScheme0" -Value "Flypy*2*^*iuvdjhcwfg^xmlnpbksqszxkrltvyovt" -Type String
 Set-ItemProperty -Path $regPath -Name "DoublePinyinScheme" -Value 10 -Type DWord
 Set-ItemProperty -Path $regPath -Name "Enable Double Pinyin" -Value 1 -Type DWord
@@ -14,9 +14,10 @@ Set-ItemProperty -Path $regPath -Name "Enable Dynamic Candidate Ranking" -Value 
 Set-ItemProperty -Path $regPath -Name "EnableSmartSelfLearning" -Value 0 -Type DWord
 Set-ItemProperty -Path $regPath -Name "Enable self-learning" -Value 0 -Type DWord
 Set-ItemProperty -Path $regPath -Name "Enable EUDP" -Value 1 -Type DWord
-Set-ItemProperty -Path $regPath -Name "OutputCharSet" -Value 1 -Type DWord
 
-# 2. 自动开启 Win10 "使用以前版本的微软拼音" 兼容模式
+# 2. 双开关默认锁定为繁体输出并开启 Win10 兼容模式
+Set-ItemProperty -Path $regPath -Name "OutputCharSet" -Value 1 -Type DWord
+Set-ItemProperty -Path $regPath -Name "Enable Simplified Traditional Output" -Value 1 -Type DWord
 Set-ItemProperty -Path $regPath -Name "EnableLegacyIME" -Value 1 -Type DWord -ErrorAction SilentlyContinue
 
 Write-Host "=== Step 2: Compiling CHT Lex from clean_cht.txt ===" -ForegroundColor Cyan
@@ -74,7 +75,7 @@ if (Test-Path $chtTxt) {
     Write-Host "Compiled $count entries into flypy_cht.lex" -ForegroundColor Green
 }
 
-Write-Host "=== Step 3: Generating Switch Scripts & Desktop Shortcuts ===" -ForegroundColor Cyan
+Write-Host "=== Step 3: Generating Dual-Lock Switch Scripts & Desktop Shortcuts ===" -ForegroundColor Cyan
 $chsPs1 = Join-Path $baseDir "switch_chs.ps1"
 $chtPs1 = Join-Path $baseDir "switch_cht.ps1"
 
@@ -83,6 +84,7 @@ Stop-Process -Name 'ChsIME','ctfmon' -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 300
 Copy-Item -LiteralPath '$chsLex' -Destination "`$env:APPDATA\Microsoft\InputMethod\Chs\ChsPinyinEUDPv1.lex" -Force
 Set-ItemProperty -Path 'HKCU:\Software\Microsoft\InputMethod\Settings\CHS' -Name 'OutputCharSet' -Value 0 -Type DWord
+Set-ItemProperty -Path 'HKCU:\Software\Microsoft\InputMethod\Settings\CHS' -Name 'Enable Simplified Traditional Output' -Value 0 -Type DWord
 Start-Process 'ctfmon.exe'
 Add-Type -AssemblyName System.Windows.Forms
 `$n = New-Object System.Windows.Forms.NotifyIcon
@@ -97,6 +99,7 @@ Stop-Process -Name 'ChsIME','ctfmon' -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 300
 Copy-Item -LiteralPath '$chtLex' -Destination "`$env:APPDATA\Microsoft\InputMethod\Chs\ChsPinyinEUDPv1.lex" -Force
 Set-ItemProperty -Path 'HKCU:\Software\Microsoft\InputMethod\Settings\CHS' -Name 'OutputCharSet' -Value 1 -Type DWord
+Set-ItemProperty -Path 'HKCU:\Software\Microsoft\InputMethod\Settings\CHS' -Name 'Enable Simplified Traditional Output' -Value 1 -Type DWord
 Start-Process 'ctfmon.exe'
 Add-Type -AssemblyName System.Windows.Forms
 `$n = New-Object System.Windows.Forms.NotifyIcon

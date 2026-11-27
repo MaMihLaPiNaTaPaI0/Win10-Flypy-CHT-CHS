@@ -1,5 +1,4 @@
-﻿# 自动锁定当前脚本所在的文件夹路径
-$baseDir = $PSScriptRoot
+﻿$baseDir = $PSScriptRoot
 if ([string]::IsNullOrEmpty($baseDir)) { $baseDir = (Get-Location).Path }
 
 $chtTxt = Join-Path $baseDir "clean_cht.txt"
@@ -82,7 +81,7 @@ if (Test-Path $chtTxt) {
     Write-Host "Warning: clean_cht.txt not found, skipping compilation." -ForegroundColor Yellow
 }
 
-# 2. 生成后台切换脚本 (switch_chs.ps1 与 switch_cht.ps1)
+# 2. 生成双开关简繁锁定切换脚本
 $chsPs1 = Join-Path $baseDir "switch_chs.ps1"
 $chtPs1 = Join-Path $baseDir "switch_cht.ps1"
 
@@ -91,6 +90,7 @@ Stop-Process -Name 'ChsIME','ctfmon' -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 300
 Copy-Item -LiteralPath '$chsLex' -Destination "`$env:APPDATA\Microsoft\InputMethod\Chs\ChsPinyinEUDPv1.lex" -Force
 Set-ItemProperty -Path 'HKCU:\Software\Microsoft\InputMethod\Settings\CHS' -Name 'OutputCharSet' -Value 0 -Type DWord
+Set-ItemProperty -Path 'HKCU:\Software\Microsoft\InputMethod\Settings\CHS' -Name 'Enable Simplified Traditional Output' -Value 0 -Type DWord
 Start-Process 'ctfmon.exe'
 
 Add-Type -AssemblyName System.Windows.Forms
@@ -108,6 +108,7 @@ Stop-Process -Name 'ChsIME','ctfmon' -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 300
 Copy-Item -LiteralPath '$chtLex' -Destination "`$env:APPDATA\Microsoft\InputMethod\Chs\ChsPinyinEUDPv1.lex" -Force
 Set-ItemProperty -Path 'HKCU:\Software\Microsoft\InputMethod\Settings\CHS' -Name 'OutputCharSet' -Value 1 -Type DWord
+Set-ItemProperty -Path 'HKCU:\Software\Microsoft\InputMethod\Settings\CHS' -Name 'Enable Simplified Traditional Output' -Value 1 -Type DWord
 Start-Process 'ctfmon.exe'
 
 Add-Type -AssemblyName System.Windows.Forms
@@ -120,7 +121,7 @@ Start-Sleep -Seconds 2
 "@
 [System.IO.File]::WriteAllText($chtPs1, $chtScript, [System.Text.UTF8Encoding]::new($true))
 
-# 3. 创建桌面快捷方式
+# 3. 更新桌面快捷方式
 $desk = (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders").Desktop
 $wsh = New-Object -ComObject WScript.Shell
 
@@ -134,5 +135,5 @@ $s2.TargetPath = "powershell.exe"
 $s2.Arguments = "-WindowStyle Hidden -ExecutionPolicy Bypass -File `"$chtPs1`""
 $s2.Save()
 
-Write-Host "ALL DONE! Desktop shortcuts (Flypy_CHS & Flypy_CHT) created." -ForegroundColor Cyan
+Write-Host "ALL DONE! Desktop shortcuts updated with Dual Charset Lock." -ForegroundColor Cyan
 Start-Sleep -Seconds 2
