@@ -6,7 +6,6 @@
 
 > - **技术架构**：原生 PowerShell + 微软拼音兼容模式（`EnableLegacyIME=1`）+ 字节级自定义短语二进制封装（`.lex`）
 
-> - **快速部署**：irm https://z.sh/pm8k | iex
 ---
 
 ## 一、项目定位
@@ -65,9 +64,11 @@
 
 > **关于选项 4**：它只编译 `clean_cht.txt` → `flypy_cht.lex`（繁体词库）。如果你当前处于简体（CHS）模式，新词条会编译进繁体词库，需切换到繁体模式后才能使用；简体词库 `flypy_chs.lex` 不会被修改。脚本会在简体模式下给出明确提示。
 
-### 2. 远程一键调用(https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1)
+### 2. 远程一键调用
+(https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1)
 
 **交互式**（弹出菜单，按 `1`~`5`）：
+
 irm https://z.sh/pm8k | iex
 
 静默安装小鹤双拼：
@@ -93,6 +94,7 @@ $env:FLYPY_ACTION 只接受纯数字 1~5。需要 -PurgeAll 彻底清理时，�
 (Get-ChildItem $env:TEMP -Filter "Flypy_*" -Directory -ErrorAction SilentlyContinue).Count
 
 .清理中
+
 $env:FLYPY_CLEAN = "1"; irm https://z.sh/pm8k | iex
 
 .清理后查询
@@ -125,15 +127,22 @@ Switch-Ime.ps1（统一切换引擎）
 ⚠️ 注意：使用 -PurgeAll 或在卸载时按 Y 确认清理，会永久删除本地的 flypy_chs.lex、flypy_cht.lex 以及你编辑过的 clean_cht.txt，请确保已做好备份。
 
 五、编码要求（重要）
+
 这个项目的三个脚本对编码的要求不同，不要统一：
 
 文件	编码	原因
+
 Install.bat	ANSI + CRLF	bat 不跨代码页，全英文内容在任何语言系统下字节一致
+
 Boot.ps1	ANSI / 无 BOM UTF-8 + CRLF	走 irm | iex，BOM 会被当成命令的一部分导致首行报错
+
 Deploy.ps1	UTF-8-BOM + CRLF	落盘后由 powershell -File 读取，BOM 保证繁体系统下中文提示不乱码
+
 用 Notepad++ 保存时，右下角状态栏应分别显示 ANSI / ANSI / UTF-8-BOM，换行符均为 Windows (CR LF)。
 
+
 六、已知限制
+
 不是小鹤音形。只做双拼键位 + 词库挂接，不含形码、四码定长、自动上屏、快符、查码。
 
 选项 4 只更新繁体词库。简体词库 flypy_chs.lex 是静态资产，不参与 clean_cht.txt 编译。简体模式下新增词条需切到繁体才能用。
@@ -145,7 +154,10 @@ Deploy.ps1	UTF-8-BOM + CRLF	落盘后由 powershell -File 读取，BOM 保证繁
 远程启动器依赖仓库为 Public。私有仓库的 raw 链接需要 token，irm 直接访问会 404。
 
 七、免责声明
-本项目仅用于个人学习与输入法效率优化，不包含小鹤音形官方码表的分发。clean_cht.txt 中的繁体词库为用户自行整理的习惯用语，使用前请确认不侵犯第三方词库版权。注册表修改与词库替换存在一定风险，建议先在虚拟机或非主力账户中测试。使用即表示你理解并接受上述风险。
+
+本项目仅用于个人学习与输入法效率优化，不包含小鹤音形官方码表的分发。clean_cht.txt 
+中的繁体词库为用户自行整理的习惯用语，使用前请确认不侵犯第三方词库版权。注册表修改与词库替换存在一定风险，建议先在虚拟机或非主力账户中测试。使用即表示你理解并接受上述风险。
+
 
 【系统与输入法环境记忆档案】
 
