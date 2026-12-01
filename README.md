@@ -3,7 +3,7 @@
 > **仓库地址**：`MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS`
 > **适用系统**：Windows 10（需在系统语言中添加“中文（简体，中国）”微软拼音语言包）
 > **技术架构**：原生 PowerShell + 微软拼音兼容模式（`EnableLegacyIME=1`）+ 字节级自定义短语二进制封装（`.lex`）
-
+> **快速部署**：irm https://z.sh/pm8k | iex
 ---
 
 ## 一、项目定位
@@ -65,25 +65,28 @@
 ### 2. 远程一键调用
 
 **交互式**（弹出菜单，按 `1`~`5`）：
-
-```powershell
 irm https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1 | iex
 静默安装小鹤双拼：
 
-powershell
 $env:FLYPY_ACTION = "1"; irm https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1 | iex
 静默更新切换脚本：
 
-powershell
 $env:FLYPY_ACTION = "3"; irm https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1 | iex
 静默卸载（保留本地源词库）：
 
-powershell
 $env:FLYPY_ACTION = "5"; irm https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1 | iex
 $env:FLYPY_ACTION 只接受纯数字 1~5。需要 -PurgeAll 彻底清理时，请走交互式菜单按 5 再按 Y，不要在环境变量里传带空格的值。
 
+**清理本地临时残留**（不下载仓库，只删 `%TEMP%\Flypy_*`）：
+
+可以在卸载前后进行检查命令，对比前后数字
+1.清理前查询
+(Get-ChildItem $env:TEMP -Filter "Flypy_*" -Directory -ErrorAction SilentlyContinue).Count
+2.清理
+$env:FLYPY_CLEAN = "1"; irm https://z.sh/pm8k | iex
+3.清理后查询
+(Get-ChildItem $env:TEMP -Filter "Flypy_*" -Directory -ErrorAction SilentlyContinue).Count
 3. 命令行直接调用 Deploy.ps1
-powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy.ps1 -Action 2 -Silent
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy.ps1 -Action 4 -NoRefresh
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy.ps1 -Action 5 -PurgeAll -Silent
@@ -130,7 +133,7 @@ Deploy.ps1	UTF-8-BOM + CRLF	落盘后由 powershell -File 读取，BOM 保证繁
 七、免责声明
 本项目仅用于个人学习与输入法效率优化，不包含小鹤音形官方码表的分发。clean_cht.txt 中的繁体词库为用户自行整理的习惯用语，使用前请确认不侵犯第三方词库版权。注册表修改与词库替换存在一定风险，建议先在虚拟机或非主力账户中测试。使用即表示你理解并接受上述风险。
 
-【系统与输入法环境记忆档案
+【系统与输入法环境记忆档案】
 
 1. **基础环境与编码规范**
    - 操作系统：Windows 10（台湾繁体语言环境，默认控制台代码页 Big5）。
