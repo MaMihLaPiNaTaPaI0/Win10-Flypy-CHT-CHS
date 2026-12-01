@@ -68,16 +68,16 @@
 ### 2. 远程一键调用
 
 **交互式**（弹出菜单，按 `1`~`5`）：
-irm https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1 | iex
+irm https://z.sh/pm8k | iex
 静默安装小鹤双拼：
 
-$env:FLYPY_ACTION = "1"; irm https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1 | iex
+$env:FLYPY_ACTION = "1"; irm https://z.sh/pm8k | iex
 静默更新切换脚本：
 
-$env:FLYPY_ACTION = "3"; irm https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1 | iex
+$env:FLYPY_ACTION = "3"; irm https://z.sh/pm8k | iex
 静默卸载（保留本地源词库）：
 
-$env:FLYPY_ACTION = "5"; irm https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1 | iex
+$env:FLYPY_ACTION = "5"; irm https://z.sh/pm8k | iex
 $env:FLYPY_ACTION 只接受纯数字 1~5。需要 -PurgeAll 彻底清理时，请走交互式菜单按 5 再按 Y，不要在环境变量里传带空格的值。
 
 **清理本地临时残留**（不下载仓库，只删 `%TEMP%\Flypy_*`）：
