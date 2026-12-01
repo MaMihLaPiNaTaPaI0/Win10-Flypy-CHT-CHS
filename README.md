@@ -65,30 +65,41 @@
 
 > **关于选项 4**：它只编译 `clean_cht.txt` → `flypy_cht.lex`（繁体词库）。如果你当前处于简体（CHS）模式，新词条会编译进繁体词库，需切换到繁体模式后才能使用；简体词库 `flypy_chs.lex` 不会被修改。脚本会在简体模式下给出明确提示。
 
-### 2. 远程一键调用
+### 2. 远程一键调用(https://raw.githubusercontent.com/MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS/main/Boot.ps1)
 
 **交互式**（弹出菜单，按 `1`~`5`）：
 irm https://z.sh/pm8k | iex
+
 静默安装小鹤双拼：
 
 $env:FLYPY_ACTION = "1"; irm https://z.sh/pm8k | iex
+
 静默更新切换脚本：
 
 $env:FLYPY_ACTION = "3"; irm https://z.sh/pm8k | iex
+
 静默卸载（保留本地源词库）：
 
 $env:FLYPY_ACTION = "5"; irm https://z.sh/pm8k | iex
+
 $env:FLYPY_ACTION 只接受纯数字 1~5。需要 -PurgeAll 彻底清理时，请走交互式菜单按 5 再按 Y，不要在环境变量里传带空格的值。
 
 **清理本地临时残留**（不下载仓库，只删 `%TEMP%\Flypy_*`）：
 
 可以在卸载前后进行检查命令，对比前后数字
-1.清理前查询
+
+.清理前查询
+
 (Get-ChildItem $env:TEMP -Filter "Flypy_*" -Directory -ErrorAction SilentlyContinue).Count
-2.清理
+
+.清理中
 $env:FLYPY_CLEAN = "1"; irm https://z.sh/pm8k | iex
-3.清理后查询
+
+.清理后查询
+
 (Get-ChildItem $env:TEMP -Filter "Flypy_*" -Directory -ErrorAction SilentlyContinue).Count
+
+
 3. 命令行直接调用 Deploy.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy.ps1 -Action 2 -Silent
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy.ps1 -Action 4 -NoRefresh
