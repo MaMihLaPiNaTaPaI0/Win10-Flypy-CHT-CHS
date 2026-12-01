@@ -1,9 +1,12 @@
 # Win10 微软拼音 · 小鹤双拼及简繁词库挂接工具
 
-**仓库地址**：`MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS`
-**适用系统**：Windows 10（需在系统语言中添加“中文（简体，中国）”微软拼音语言包）
-**技术架构**：原生 PowerShell + 微软拼音兼容模式（`EnableLegacyIME=1`）+ 字节级自定义短语二进制封装（`.lex`）
-**快速部署**：irm https://z.sh/pm8k | iex
+> - **仓库地址**：`MaMihLaPiNaTaPaI0/Win10-Flypy-CHT-CHS`
+
+> - **适用系统**：Windows 10（需在系统语言中添加“中文（简体，中国）”微软拼音语言包）
+
+> - **技术架构**：原生 PowerShell + 微软拼音兼容模式（`EnableLegacyIME=1`）+ 字节级自定义短语二进制封装（`.lex`）
+
+> - **快速部署**：irm https://z.sh/pm8k | iex
 ---
 
 ## 一、项目定位
