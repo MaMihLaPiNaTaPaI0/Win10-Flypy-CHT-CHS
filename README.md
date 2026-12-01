@@ -103,17 +103,29 @@ $env:FLYPY_CLEAN = "1"; irm https://z.sh/pm8k | iex
 
 
 3. 命令行直接调用 Deploy.ps1
+
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy.ps1 -Action 2 -Silent
+
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy.ps1 -Action 4 -NoRefresh
+
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Deploy.ps1 -Action 5 -PurgeAll -Silent
+
 四、仓库文件结构
+
 文件名	类型	编码	说明
+
 Install.bat	启动器	ANSI / CRLF	双击入口，全英文提示，转发参数给 Deploy.ps1
+
 Boot.ps1	远程启动器	ANSI / CRLF / 无 BOM	下载仓库 zip → 校验 → 解压 → 调用 Deploy.ps1 → 清理临时目录
+
 Deploy.ps1	核心主控	UTF-8-BOM	五合一模块化部署、词库二进制编译器、快照回滚引擎
+
 flypy_chs.lex	二进制库	二进制	原版小鹤双拼简体自定义短语词库
+
 clean_cht.txt	源文本	UTF-8	精修台湾正体习惯用语词库源文本，格式 编码,位置=词条
+
 README.md	文档	UTF-8	本文档
+
 运行后自动生成：
 
 flypy_cht.lex（繁体词库编译产物）
